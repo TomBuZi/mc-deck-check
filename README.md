@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.16**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.17**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -9,6 +9,7 @@ A compact, installable web app for building physical Marvel Champions: The Card 
 - Import a MarvelCDB deck or published decklist by URL or numeric ID. Personal decks must be accessible through the public MarvelCDB API.
 - Paste a deck link or choose from the last ten successfully loaded decks using the dropdown.
 - Compact checklist with quantities, checkmarks and progress; identity-specific cards are excluded.
+- Linked cards are discovered from the English MarvelCDB card text (`Linked (Card Title)`), including card-type qualifiers. They appear in a separate section grouped by their triggering card; required quantities use the product's card count, not the deck count. They contribute to checklist progress, not the actual deck size. German names and images are taken from mc.yl.gs when available.
 - Ally names include their subtitles, separated by ` * `.
 - Cards are grouped by aspect, then by configurable groups of card types, separated by subtle lines.
 - Default groups: allies, resources, player side schemes, all other types. Each group is sorted alphabetically.
@@ -53,6 +54,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.17** — Automatically add Linked cards, with product quantities, trigger headings, localized names and image previews. Existing checklists are upgraded without clearing checkmarks. Detection relies on the English API's card text and available card data.
 - **0.16** — Optional card-type headings on group separators, including the first group in each aspect. The setting is saved locally and works in print.
 - **0.15** — Sort each card-type group by printed play cost, ascending or descending. Ties are alphabetical; X-cost cards and cards without a cost follow fixed-cost cards in both directions. Existing checklists retrieve missing costs when cost sorting is enabled.
 - **0.14** — New yellow deck-of-cards app icon with a checkbox, transparent background and bold navy outlines.

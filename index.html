@@ -4,7 +4,9 @@
 main{max-width:560px;padding:12px 10px 28px}header{margin-bottom:10px}h1{font-size:23px}#deck{margin-top:8px}.sticky{padding:5px 0 2px}.sticky .bar{margin:4px 0}.actions button{min-height:28px;padding:3px 8px;font-size:12px}.section{margin:6px 0 10px;border-radius:6px}.section h3{padding:5px 9px;font-size:13px}.item{min-height:34px;padding:4px 8px;gap:8px;cursor:pointer;line-height:1.2}.item .check{width:18px;height:18px;flex:none;margin:0;accent-color:#83cba4;cursor:pointer}.quantity{font-weight:750;font-variant-numeric:tabular-nums;min-width:27px;color:var(--text);text-align:right}.name{font-size:14px;font-weight:500;flex:1}.item.done .quantity{color:var(--muted)}.item.done{opacity:.55}.item.done .name{text-decoration:line-through}#hero:empty{display:none}footer{margin-top:12px}@media print{.item{min-height:18px;padding:1px 5px;gap:5px}.item .check{width:12px;height:12px}.quantity,.name{font-size:10px}.quantity{min-width:20px}.section h3{font-size:11px;padding:3px 6px}.section{margin:3px 0 5px}#list{columns:2}.item.done{opacity:1}}
 
 .item{border-top:0}.item.group-start{border-top:1px solid var(--line);margin-top:3px;padding-top:7px}.item.done.group-start{opacity:1}.item.done.group-start .name,.item.done.group-start .quantity,.item.done.group-start .check{opacity:.55}@media print{.item.group-start{margin-top:1px;padding-top:3px}.item.done.group-start .name,.item.done.group-start .quantity,.item.done.group-start .check{opacity:1}}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body><main><header><h1>MC <span style="color:var(--accent)">Deck Check</span></h1><small>Marvel Champions · Build your deck</small></header><section id="import"><form id="loadForm"><input id="url" type="text" placeholder="MarvelCDB link or deck ID" aria-label="MarvelCDB link or deck ID" required><button id="load" class="primary">Load</button></form><div class="bar"><button id="paste">Paste</button><button id="demo">Demo</button></div><details><summary>Import JSON file or export</summary><input type="file" id="file" accept=".json,application/json"><textarea id="json" rows="3" placeholder="Paste MarvelCDB JSON here"></textarea><button id="jsonLoad">Load JSON</button></details><p id="msg" role="status" aria-live="polite"></p></section><div id="empty">Import a deck to start your checklist.</div><section id="deck" hidden><div class="sticky"><h2 id="title"></h2><div id="hero"></div><progress id="progress" max="1" value="0"></progress><div class="bar"><span id="count" aria-live="polite"></span></div><div class="bar actions"><button id="reset">Reset checkmarks</button><button id="print">Print</button></div></div><div id="list"></div></section><footer>Unofficial fan tool · Card data: <a href="https://marvelcdb.com/" target="_blank" rel="noopener">MarvelCDB</a> · No rules validation. Progress is saved on this device.</footer></main><script>
+
+#sortSettings{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:9px 0;color:var(--text)}#sortSettings summary{font-weight:650;font-size:13px}#sortSettings[open] summary{margin-bottom:8px}.sort-hint{font-size:12px;color:var(--muted);margin:5px 0 8px;line-height:1.45}.sort-panel{border:1px solid var(--line);border-radius:7px;margin:7px 0;padding:8px;background:var(--panel)}.sort-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}.sort-controls{display:flex;gap:4px}.sort-controls button{min-width:34px;min-height:34px;padding:4px 8px;background:var(--bg)}.sort-choices{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.sort-chip{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:12px;cursor:pointer}.sort-chip:has(input:checked){border-color:var(--accent);color:var(--text)}.sort-chip input{width:auto;margin:0;accent-color:var(--accent)}.sort-field{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.sort-field select{flex:1;min-width:150px;padding:6px;font-size:13px;background:var(--bg)}.sort-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sort-actions button,#addSortGroup{font-size:12px;min-height:34px;padding:5px 9px}.sort-actions .primary{margin-left:auto}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head><body><main><header><h1>MC <span style="color:var(--accent)">Deck Check</span></h1><small>Marvel Champions · Build your deck</small></header><section id="import"><form id="loadForm"><input id="url" type="text" placeholder="MarvelCDB link or deck ID" aria-label="MarvelCDB link or deck ID" required><button id="load" class="primary">Load</button></form><div class="bar"><button id="paste">Paste</button><button id="demo">Demo</button></div><details id="sortSettings"><summary>Sort settings</summary><p class="sort-hint">Cards are grouped by aspect first. Arrange your card-type groups below and choose a sort order for each. Each type belongs to one group; unassigned types go into Other card types.</p><div id="sortGroupList"></div><button id="addSortGroup" type="button">+ Add group</button><div class="sort-actions"><button id="defaultSort" type="button">Restore default</button><button id="cancelSort" type="button">Cancel</button><button id="saveSort" type="button" class="primary">Save sorting</button></div></details><details><summary>Import JSON file or export</summary><input type="file" id="file" accept=".json,application/json"><textarea id="json" rows="3" placeholder="Paste MarvelCDB JSON here"></textarea><button id="jsonLoad">Load JSON</button></details><p id="msg" role="status" aria-live="polite"></p></section><div id="empty">Import a deck to start your checklist.</div><section id="deck" hidden><div class="sticky"><h2 id="title"></h2><div id="hero"></div><progress id="progress" max="1" value="0"></progress><div class="bar"><span id="count" aria-live="polite"></span></div><div class="bar actions"><button id="reset">Reset checkmarks</button><button id="print">Print</button></div></div><div id="list"></div></section><footer>Unofficial fan tool · Card data: <a href="https://marvelcdb.com/" target="_blank" rel="noopener">MarvelCDB</a> · No rules validation. Progress is saved on this device.</footer></main><script>
 'use strict';const $=id=>document.getElementById(id), KEY='mc-deck-check-v1';let state={deck:null,rows:[],done:{},lang:'en'}, busy=false;
 const aspects={hero:['Hero-specific','#b397ea'],aggression:['Aggression','#e76970'],justice:['Justice','#edc75a'],leadership:['Leadership','#63a9ef'],protection:['Protection','#76c996'],basic:['Basic','#a7aebc'],pool:['’Pool','#ed85b8'],unknown:['Unknown','#8793a7'],identity:['Identity','#b397ea'],extra:['Additional cards','#b397ea']};const types={hero:'Identity',alter_ego:'Identity',ally:'Allies',event:'Events',resource:'Resources',support:'Supports',upgrade:'Upgrades',player_side_scheme:'Player side schemes',unknown:'Unknown'};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}function msg(s,err=false){$('msg').textContent=s;$('msg').className=err?'error':''}function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}function parseLink(s){s=s.trim();if(/^\d+$/.test(s))return {id:s,kinds:['deck','decklist']};let m=s.match(/https?:\/\/[^\s<>]+/i);if(!m)throw Error('Enter a MarvelCDB link or numeric deck ID.');let u=new URL(m[0]);if(!/(^|\.)marvelcdb\.com$/i.test(u.hostname))throw Error('This is not a MarvelCDB link.');let p=u.pathname.match(/\/(decklist|deck)\/(?:view\/)?(\d+)(?:\b|\/)/)||u.pathname.match(/\/api\/public\/(decklist|deck)\/(\d+)/);if(!p)throw Error('No deck ID found in the link.');return {id:p[2],kinds:[p[1]]}}
@@ -18,8 +20,66 @@ async function run(fn){if(busy)return;busy=true;$('load').disabled=true;$('jsonL
 function isChecklistCard(r){return !r.identity&&!['hero','identity','alter_ego'].includes(r.aspect)&&!['hero','alter_ego','identity'].includes(r.type)}
 function cardLabel(r){return r.name+(r.type==='ally'&&r.sub?' * '+r.sub:'')}
 function group(r){return r.identity?['00','Identity']:[r.aspect,aspects[r.aspect]?.[0]||r.aspect]}
-function typeRank(r){return ({ally:0,resource:1,player_side_scheme:2})[String(r.type||'').toLowerCase().replace(/[- ]/g,'_')]??3}
-function compareCards(a,b){return typeRank(a)-typeRank(b)||a.name.localeCompare(b.name,'en')||String(a.sub||'').localeCompare(String(b.sub||''),'en')||a.code.localeCompare(b.code)}
+const sortTypes={"ally":"Allies","resource":"Resources","player_side_scheme":"Player side schemes","event":"Events","support":"Supports","upgrade":"Upgrades"},sortModes={"az":"Name (A–Z)","za":"Name (Z–A)","type":"Card type, then name","quantityDesc":"Quantity (high to low)","quantityAsc":"Quantity (low to high)","pack":"Expansion, then name"};
+function defaultSortGroups(){return [{types:['ally'],sort:'az'},{types:['resource'],sort:'az'},{types:['player_side_scheme'],sort:'az'},{other:true,sort:'az'}]}
+function cleanSortGroups(input){
+ if(!Array.isArray(input))return defaultSortGroups();
+ const seen=new Set(),out=[];let other=false;
+ for(const g of input){if(!g||typeof g!=='object')continue;const sort=Object.hasOwn(sortModes,g.sort)?g.sort:'az';
+ if(g.other){if(!other){out.push({other:true,sort});other=true}continue}
+ const groupTypes=Array.isArray(g.types)?g.types.filter(t=>Object.hasOwn(sortTypes,t)&&!seen.has(t)&&(seen.add(t),true)):[];
+ if(groupTypes.length)out.push({types:groupTypes,sort});
+ }if(!other)out.push({other:true,sort:'az'});return out;
+}
+function normalizedType(r){return String(r.type||'unknown').toLowerCase().replace(/[- ]/g,'_')}
+function rankFor(r,groups){let t=normalizedType(r),i=groups.findIndex(g=>!g.other&&g.types.includes(t));return i===-1?groups.findIndex(g=>g.other):i}
+function compareWithin(a,b,mode){const cmp=(x,y)=>String(x||'').localeCompare(String(y||''),'en',{sensitivity:'base'});let n=cmp(a.name,b.name)||cmp(a.sub,b.sub)||cmp(a.code,b.code);
+ switch(mode){case 'za':return -n;case 'type':return cmp(sortTypes[normalizedType(a)]||normalizedType(a),sortTypes[normalizedType(b)]||normalizedType(b))||n;case 'quantityDesc':return b.n-a.n||n;case 'quantityAsc':return a.n-b.n||n;case 'pack':return cmp(a.pack,b.pack)||n;default:return n}
+}
+function sortCompare(a,b,groups){let x=rankFor(a,groups),y=rankFor(b,groups);return x-y||compareWithin(a,b,groups[x]?.sort||'az')}
+const SORT_KEY='mc-deck-check-sort-v1';let sortGroups=defaultSortGroups();try{const stored=localStorage.getItem(SORT_KEY);if(stored!==null)sortGroups=cleanSortGroups(JSON.parse(stored))}catch(e){}
+function typeRank(r){return rankFor(r,sortGroups)}
+function compareCards(a,b){return sortCompare(a,b,sortGroups)}
+let sortDraft=null;
+function copySort(groups){return groups.map(g=>g.other?{other:true,sort:g.sort}:{types:[...g.types],sort:g.sort})}
+function drawSortEditor(){
+ if(!sortDraft)return;
+ const host=$('sortGroupList');host.replaceChildren();
+ const assigned=new Set(sortDraft.flatMap(g=>g.types||[]));
+ const free=Object.keys(sortTypes).filter(t=>!assigned.has(t));
+ sortDraft.forEach((g,i)=>{
+  const panel=el('div','sort-panel'),top=el('div','sort-top');
+  top.append(el('strong','',g.other?'Other card types':'Group '+(i+1)));
+  const controls=el('div','sort-controls');
+  function button(label,title,disabled,fn){const b=el('button','',label);b.type='button';b.title=title;b.setAttribute('aria-label',title);b.disabled=disabled;b.onclick=fn;controls.append(b)}
+  function move(delta){const j=i+delta;[sortDraft[i],sortDraft[j]]=[sortDraft[j],sortDraft[i]];drawSortEditor()}
+  button('↑','Move group up',i===0,()=>move(-1));button('↓','Move group down',i===sortDraft.length-1,()=>move(1));
+  if(!g.other)button('×','Remove group',false,()=>{sortDraft.splice(i,1);drawSortEditor()});
+  top.append(controls);panel.append(top);
+  if(g.other){panel.append(el('p','sort-hint',free.length?free.map(t=>sortTypes[t]).join(', ')+' · plus unknown types':'All remaining or unknown card types'))}
+  else{
+   const choices=el('div','sort-choices');
+   for(const [t,name] of Object.entries(sortTypes)){
+    const selected=g.types.includes(t);if(!selected&&assigned.has(t))continue;
+    const label=el('label','sort-chip'),input=el('input');input.type='checkbox';input.checked=selected;
+    input.onchange=()=>{g.types=input.checked?[...g.types,t]:g.types.filter(v=>v!==t);drawSortEditor()};
+    label.append(input,document.createTextNode(name));choices.append(label)
+   }
+   if(!g.types.length)panel.append(el('p','sort-hint','Choose at least one type, or remove this group.'));
+   panel.append(choices)
+  }
+  const field=el('label','sort-field','Sort within group'),select=el('select');select.setAttribute('aria-label','Sort within '+(g.other?'other types':'group '+(i+1)));
+  for(const [value,name] of Object.entries(sortModes)){let option=el('option','',name);option.value=value;select.append(option)}
+  select.value=g.sort;select.onchange=()=>g.sort=select.value;field.append(select);panel.append(field);host.append(panel)
+ });
+ $('addSortGroup').disabled=!free.length;
+}
+function openSortEditor(){sortDraft=copySort(sortGroups);drawSortEditor()}
+$('sortSettings').addEventListener('toggle',()=>{if($('sortSettings').open)openSortEditor();else sortDraft=null});
+$('addSortGroup').onclick=()=>{if(!sortDraft)return;let assigned=new Set(sortDraft.flatMap(g=>g.types||[])),free=Object.keys(sortTypes).filter(t=>!assigned.has(t));if(!free.length)return;sortDraft.splice(sortDraft.findIndex(g=>g.other),0,{types:[free[0]],sort:'az'});drawSortEditor()};
+$('defaultSort').onclick=()=>{sortDraft=defaultSortGroups();drawSortEditor()};
+$('cancelSort').onclick=()=>{$('sortSettings').open=false;sortDraft=null};
+$('saveSort').onclick=()=>{if(!sortDraft)return;const next=cleanSortGroups(sortDraft);try{localStorage.setItem(SORT_KEY,JSON.stringify(next))}catch(e){alert('Could not save your sorting on this device. It will apply until you close the app.')}sortGroups=next;$('sortSettings').open=false;sortDraft=null;render()};
 function update(code,n){let r=state.rows.find(r=>r.code===code);if(!r)return;state.done[code]=Math.max(0,Math.min(r.n,n));save();let y=window.scrollY;render();window.scrollTo(0,y)}
 function render(){
  let deck=state.deck;$('deck').hidden=!deck;$('empty').hidden=!!deck;if(!deck)return;

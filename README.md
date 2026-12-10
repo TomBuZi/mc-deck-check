@@ -1,11 +1,69 @@
 # MC Deck Check
 
-A compact English-language deck-building checklist for Marvel Champions, with MarvelCDB import and Android Web Share Target support.
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.13**
 
-## Install
-Host the files on GitHub Pages over HTTPS, then open the site in Chrome on Android and choose **Install app**. Share a MarvelCDB deck link to Deck Check to import it. Personal decks must be publicly accessible. Internet access is required for importing new decks.
+A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
-## Checklist
-Cards are grouped by aspect, then allies, resources, player side schemes, and all other cards, alphabetically within each group. Identity-specific cards are excluded. Ally subtitles follow a star separator. Open **Sort settings** to create and reorder card-type groups and choose a sort order for each. The Other card types group automatically contains every unassigned type. The original sorting can be restored at any time. Sorting preferences and checklist progress are stored locally on the device.
+## Features
 
-Unofficial fan tool. Card data: [MarvelCDB](https://marvelcdb.com/). No rules validation.
+- Import a MarvelCDB deck or published decklist by URL or numeric ID. Personal decks must be accessible through the public MarvelCDB API.
+- Paste a deck link or choose from the last ten successfully loaded decks using the dropdown.
+- Compact checklist with quantities, checkmarks and progress; identity-specific cards are excluded.
+- Ally names include their subtitles, separated by ` * `.
+- Cards are grouped by aspect, then by configurable groups of card types, separated by subtle lines.
+- Default groups: allies, resources, player side schemes, all other types. Each group is sorted alphabetically.
+- **Sort settings:** create, combine, remove and reorder groups; choose name (ascending/descending), type, quantity or expansion sorting. **All types separate** and **Restore default** provide quick presets.
+- English and German interface, card names and images via the EN/DE switch.
+- Tap the image icon beside a card to preview it. Close by tapping the image, the backdrop or the X. Previewing a card does not change its checkmark.
+- On-demand persistent image cache (up to 50 entries; oldest entries removed first). Previously cached images can be displayed offline when their URLs are known. Browser storage limits and eviction policies still apply.
+- Print the checklist or reset its checkmarks.
+- Checklist progress for the current deck, language, sorting preferences and deck history are stored locally on the device.
+- App shell available offline once cached. Importing decks, retrieving uncached card data and loading new images require internet access.
+
+## Install on Android
+
+1. Open [MC Deck Check](https://tombuzi.github.io/mc-deck-check/) in Chrome.
+2. Open the browser menu and select **Install app** (or **Add to Home screen**, then install if offered).
+3. Open a deck on MarvelCDB and share its link with **MC Deck Check**, if the installed app is offered in the Android share menu.
+
+Web Share Target support depends on the browser and operating system. Alternatively, paste the link into the app. No account is required for the checklist itself.
+
+## Data sources
+
+| Data | English | German |
+| --- | --- | --- |
+| Deck import | [MarvelCDB](https://marvelcdb.com/) | [MarvelCDB](https://marvelcdb.com/) |
+| Card names and subtitles | MarvelCDB | [mc.yl.gs](https://mc.yl.gs/) |
+| Card images | MarvelCDB | mc.yl.gs |
+
+[German API documentation](https://mc.yl.gs/docs/api#/). Where German card names are unavailable, English names may be shown as a fallback. Missing images are reported in the preview.
+
+## Development and hosting
+
+The app is static HTML, CSS and JavaScript. No build step, backend or API key is required. GitHub Pages serves the root of the `main` branch over HTTPS.
+
+- `index.html`: interface, deck import, sorting, localization and image previews.
+- `manifest.webmanifest`: PWA installation and Web Share Target metadata.
+- `sw.js`: offline app shell and a separate, persistent card image cache.
+- `icon-192.png` and `icon-512.png`: application icons.
+
+For a new release, update the displayed version in `index.html`, increment the app-shell cache version in `sw.js`, and update this README and its changelog. Keep the image cache independent of app-shell releases so existing card images remain available. No reinstall should be required for ordinary updates.
+
+The legacy JSON import is hidden from the normal interface; the implementation remains available internally.
+
+## Changelog
+
+- **0.13** — Hide the JSON import section, add a version number to the footer, and refresh this README.
+- **0.12** — Persistent, bounded image cache; remember successful image URLs.
+- **0.11** — Tap the card image to close its preview.
+- **0.10** — Card image previews and German card data from mc.yl.gs.
+- **0.9** — English/German language switch.
+- **0.8** — Dropdown with the last ten imported decks.
+- **0.7** — Compact import controls; remove the demo button.
+- **0.6** — Quick preset for separate card-type groups.
+- **0.5** — Configurable sorting and card-type groups.
+- **0.4** — Initial GitHub Pages release with compact checklist, identity-specific card filtering, ally subtitles and PWA support.
+
+## Disclaimer
+
+Unofficial fan tool. It is not affiliated with Marvel, Fantasy Flight Games, MarvelCDB or mc.yl.gs. Card names and images belong to their respective rights holders. The app does not validate deck-building rules.

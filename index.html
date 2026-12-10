@@ -192,8 +192,8 @@ async function showCardImage(r){
  const url=await lookupImage(r,lang);
  if(token!==previewVersion||!dialog.open)return;
  if(!url){status.textContent=tr('No card image available from this database.');return}
- img.onload=()=>{if(token===previewVersion&&dialog.open){img.hidden=false;status.hidden=true}};
- img.onerror=()=>{if(token===previewVersion&&dialog.open){img.hidden=true;status.hidden=false;status.textContent=tr('Could not load card image.')}};
+ img.onload=()=>{if(token===previewVersion&&dialog.open){img.hidden=false;status.hidden=true;if(state.lang===lang&&state.rows.includes(r)){r.imageSrc=url;r.imageSource=base(lang);save()}}};
+ img.onerror=()=>{if(token===previewVersion&&dialog.open){img.hidden=true;status.hidden=false;status.textContent=tr('Could not load card image.');navigator.serviceWorker?.controller?.postMessage({type:'evict-card-image',url})}};
  img.src=url;
 }
 $('previewClose').onclick=()=>$('cardPreview').close();

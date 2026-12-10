@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.18**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.19**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -9,7 +9,7 @@ A compact, installable web app for building physical Marvel Champions: The Card 
 - Import a MarvelCDB deck or published decklist by URL or numeric ID. Personal decks must be accessible through the public MarvelCDB API.
 - Paste a deck link or choose from the last ten successfully loaded decks using the dropdown.
 - Compact checklist with quantities, checkmarks and progress; identity-specific cards are excluded.
-- Linked cards are discovered from the English MarvelCDB card text (`Linked (Card Title)`), including card-type qualifiers. They are sorted into the normal aspect and card-type groups with a `(Linked)` suffix. Cards without a regular aspect use the triggering card's aspect (or Unknown if neither has a regular aspect). Required quantities use the product's card count, not the deck count. They contribute to checklist progress, not the actual deck size. German names and images are taken from mc.yl.gs when available.
+- Linked cards are discovered from the English MarvelCDB card text (`Linked (Card Title)`), including card-type qualifiers. They are sorted into the normal aspect and card-type groups with a `(Linked)` suffix in English or `(Verknüpft)` in German. Cards without a regular aspect use the triggering card's aspect (or Unknown if neither has a regular aspect). Required quantities use the product's card count, not the deck count. They contribute to checklist progress, not the actual deck size. German names and images are taken from mc.yl.gs when available.
 - Ally names include their subtitles, separated by ` * `.
 - Cards are grouped by aspect, then by configurable groups of card types, separated by subtle lines.
 - Default groups: allies, resources, player side schemes, all other types. Each group is sorted alphabetically.
@@ -54,6 +54,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.19** — Localize the Linked card suffix to `(Verknüpft)` in German; English remains `(Linked)`.
 - **0.18** — Sort Linked cards alongside ordinary cards according to their aspect, type and configured ordering. Append `(Linked)` to their names in both languages; migrate existing checklists without clearing checkmarks.
 - **0.17** — Automatically add Linked cards, with product quantities, trigger headings, localized names and image previews. Existing checklists are upgraded without clearing checkmarks. Detection relies on the English API's card text and available card data.
 - **0.16** — Optional card-type headings on group separators, including the first group in each aspect. The setting is saved locally and works in print.

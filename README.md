@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.15**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.16**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -16,7 +16,7 @@ A compact, installable web app for building physical Marvel Champions: The Card 
 - English and German interface, card names and images via the EN/DE switch.
 - Tap the image icon beside a card to preview it. Close by tapping the image, the backdrop or the X. Previewing a card does not change its checkmark.
 - On-demand persistent image cache (up to 50 entries; oldest entries removed first). Previously cached images can be displayed offline when their URLs are known. Browser storage limits and eviction policies still apply.
-- Print the checklist or reset its checkmarks.
+- Print the checklist or reset its checkmarks. Toggle **Headings** to label card-type group separators (including combined groups); the choice is stored locally and applies to printed checklists too.
 - Checklist progress for the current deck, language, sorting preferences and deck history are stored locally on the device.
 - App shell available offline once cached. Importing decks, retrieving uncached card data and loading new images require internet access.
 
@@ -53,6 +53,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.16** — Optional card-type headings on group separators, including the first group in each aspect. The setting is saved locally and works in print.
 - **0.15** — Sort each card-type group by printed play cost, ascending or descending. Ties are alphabetical; X-cost cards and cards without a cost follow fixed-cost cards in both directions. Existing checklists retrieve missing costs when cost sorting is enabled.
 - **0.14** — New yellow deck-of-cards app icon with a checkbox, transparent background and bold navy outlines.
 - **0.13** — Hide the JSON import section, add a version number to the footer, and refresh this README.

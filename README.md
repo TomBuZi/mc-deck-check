@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.13**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.14**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -53,6 +53,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.14** — New yellow deck-of-cards app icon with a checkbox, transparent background and bold navy outlines.
 - **0.13** — Hide the JSON import section, add a version number to the footer, and refresh this README.
 - **0.12** — Persistent, bounded image cache; remember successful image URLs.
 - **0.11** — Tap the card image to close its preview.

@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.14**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.15**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -12,7 +12,7 @@ A compact, installable web app for building physical Marvel Champions: The Card 
 - Ally names include their subtitles, separated by ` * `.
 - Cards are grouped by aspect, then by configurable groups of card types, separated by subtle lines.
 - Default groups: allies, resources, player side schemes, all other types. Each group is sorted alphabetically.
-- **Sort settings:** create, combine, remove and reorder groups; choose name (ascending/descending), type, quantity or expansion sorting. **All types separate** and **Restore default** provide quick presets.
+- **Sort settings:** create, combine, remove and reorder groups; choose name (ascending/descending), type, quantity, printed play cost (ascending/descending) or expansion sorting. **All types separate** and **Restore default** provide quick presets.
 - English and German interface, card names and images via the EN/DE switch.
 - Tap the image icon beside a card to preview it. Close by tapping the image, the backdrop or the X. Previewing a card does not change its checkmark.
 - On-demand persistent image cache (up to 50 entries; oldest entries removed first). Previously cached images can be displayed offline when their URLs are known. Browser storage limits and eviction policies still apply.
@@ -53,6 +53,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.15** — Sort each card-type group by printed play cost, ascending or descending. Ties are alphabetical; X-cost cards and cards without a cost follow fixed-cost cards in both directions. Existing checklists retrieve missing costs when cost sorting is enabled.
 - **0.14** — New yellow deck-of-cards app icon with a checkbox, transparent background and bold navy outlines.
 - **0.13** — Hide the JSON import section, add a version number to the footer, and refresh this README.
 - **0.12** — Persistent, bounded image cache; remember successful image URLs.

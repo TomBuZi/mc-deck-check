@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.21**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.22**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -8,6 +8,7 @@ A compact, installable web app for building physical Marvel Champions: The Card 
 
 - Import a MarvelCDB deck or published decklist by URL or numeric ID. Personal decks must be accessible through the public MarvelCDB API.
 - Paste a deck link or choose from the last ten successfully loaded decks using the dropdown.
+- Use the external-link button beside the loaded deck name to reopen the original deck or published decklist on MarvelCDB in the browser. The button is hidden for imports without a known MarvelCDB source.
 - Compact checklist with quantities, checkmarks and progress; identity-specific cards are excluded.
 - Linked cards are discovered from the English MarvelCDB card text (`Linked (Card Title)`), including card-type qualifiers. They are sorted into the normal aspect and card-type groups with a `(Linked)` suffix in English or `(Verknüpft)` in German. Cards without a regular aspect use the triggering card's aspect (or Unknown if neither has a regular aspect). Required quantities use the product's card count, not the deck count. They contribute to checklist progress, not the actual deck size. German names and images are taken from mc.yl.gs when available.
 - Ally names include their subtitles, separated by ` * `.
@@ -54,6 +55,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.22** — Add a direct link beside the deck title back to the original MarvelCDB deck or published decklist, including restored and recently loaded decks.
 - **0.21** — Use the approved upright-card icon with a full-bleed uniform blue background, checkbox and rounded cards. Add a dedicated maskable Android icon to avoid unwanted white framing. Preserve app identity, checklist data and image cache.
 - **0.20** — Re-export the transparent deck icon as 32-bit RGBA PNGs and use new icon filenames in the manifest and app cache. Preserve app identity and data. Android may still add its own launcher background.
 - **0.19** — Localize the Linked card suffix to `(Verknüpft)` in German; English remains `(Linked)`.

@@ -1,6 +1,6 @@
 # MC Deck Check
 
-[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.20**
+[**Open MC Deck Check**](https://tombuzi.github.io/mc-deck-check/) · Current version: **0.21**
 
 A compact, installable web app for building physical Marvel Champions: The Card Game decks from MarvelCDB deck lists. Check off the required copies of each card as you gather them.
 
@@ -46,7 +46,7 @@ The app is static HTML, CSS and JavaScript. No build step, backend or API key is
 - `index.html`: interface, deck import, sorting, localization and image previews.
 - `manifest.webmanifest`: PWA installation and Web Share Target metadata.
 - `sw.js`: offline app shell and a separate, persistent card image cache.
-- `icon-192-v20.png` and `icon-512-v20.png`: RGBA application icons with transparent backgrounds (`purpose: any`). Android may composite these onto a launcher-controlled background; true transparent launcher icons cannot be guaranteed. Original filenames remain for compatibility.
+- `icon-192-v21.png` and `icon-512-v21.png`: application icons with an opaque blue background. `icon-512-maskable-v21.png`: separate Android adaptive icon with the same artwork scaled uniformly into the safe zone. Previous icons remain for compatibility.
 
 For a new release, update the displayed version in `index.html`, increment the app-shell cache version in `sw.js`, and update this README and its changelog. Keep the image cache independent of app-shell releases so existing card images remain available. No reinstall should be required for ordinary updates.
 
@@ -54,6 +54,7 @@ The legacy JSON import is hidden from the normal interface; the implementation r
 
 ## Changelog
 
+- **0.21** — Use the approved upright-card icon with a full-bleed uniform blue background, checkbox and rounded cards. Add a dedicated maskable Android icon to avoid unwanted white framing. Preserve app identity, checklist data and image cache.
 - **0.20** — Re-export the transparent deck icon as 32-bit RGBA PNGs and use new icon filenames in the manifest and app cache. Preserve app identity and data. Android may still add its own launcher background.
 - **0.19** — Localize the Linked card suffix to `(Verknüpft)` in German; English remains `(Linked)`.
 - **0.18** — Sort Linked cards alongside ordinary cards according to their aspect, type and configured ordering. Append `(Linked)` to their names in both languages; migrate existing checklists without clearing checkmarks.

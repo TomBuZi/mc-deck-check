@@ -1,4 +1,4 @@
-const CACHE='mc-deck-check-21';
+const CACHE='mc-deck-check-22';
 const IMAGE_CACHE='mc-card-images-v1', MAX_IMAGES=50;
 let writes=Promise.resolve();
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./index.html','./manifest.webmanifest','./icon-192-v21.png','./icon-512-v21.png','./icon-512-maskable-v21.png'])).then(()=>self.skipWaiting())));
